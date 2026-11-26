@@ -31,7 +31,7 @@ The router already measures signal quality every second. BeamPilot uses those me
 4. **Hold and monitor:** the unit checks the signal every 2 s. If it stays 8 dB below the peak for about 30 s, it runs a local search (±45°) first, and a full sweep only if that fails.
 5. **Never twist the cable:** the antenna only moves within the allowed range and always returns the way it came.
 
-The original **ESP-NOW point-to-point mode** is still built in: the Yagi sits on the ESP32 itself and aligns to an ESP32 beacon using RSSI.
+**ESP-NOW point-to-point mode (building to building):** the Yagi connects straight to the aligning ESP32, which turns it towards a fixed ESP32 beacon on the other building, scoring each direction by RSSI and packet loss. Firmware for both units is in `firmware/espnow_building_link/`.
 
 ## Firmware features (v2.5)
 - Search and monitoring logic described above, with the web server running in its own FreeRTOS task (core 0) so the unit stays responsive while the motor moves.
@@ -51,6 +51,7 @@ The original **ESP-NOW point-to-point mode** is still built in: the Yagi sits on
 | SSD1306 OLED (I²C) | Status display |
 | 3-cell Li-ion pack with BMS + buck regulation | Portable 12 V supply, battery voltage sensed on GPIO35 |
 | Custom PCB (KiCad) | Controller, driver and power board |
+| 3D-printed pan mount (PETG) | Two 608 bearings on an M8 shaft, flexible coupler to the motor, mast hub for the Yagi |
 
 **Pin map:** STEP GPIO25, DIR GPIO26, EN GPIO27 (LOW = on), button GPIO14, LED GPIO13, OLED SDA 21 / SCL 22, battery sense GPIO35 (100 k / 22 k divider).
 
@@ -62,6 +63,11 @@ I designed two versions of the board in KiCad:
 | Single-layer layout | Single-layer 3D view | Double-layer v1 |
 |---|---|---|
 | ![Layout](docs/images/pcb_single_layer_layout.png) | ![3D](docs/images/pcb_single_layer_3d_1.png) | ![Double layer](docs/images/pcb_double_layer_3d_1.png) |
+
+### Pan mount (mechanical)
+The antenna turns on a 3D-printed pan mechanism: two 608 bearings carry the antenna's weight and wind loads, so the stepper only has to turn the shaft. The OpenSCAD source, STL files for every part, a printable drill template and the full parts list with assembly steps are in `mechanical/pan_mount_v3/`.
+
+<img src="mechanical/pan_mount_v3/section_view.png" alt="Pan mount cross-section" width="380">
 
 ## Results
 BeamPilot was demonstrated at the EE356 final evaluation in November 2026, aligning a 4G Yagi through a home router with live status on the web page and the PC dashboard. Measured field-test results will be added here.
@@ -79,11 +85,14 @@ BeamPilot was demonstrated at the EE356 final evaluation in November 2026, align
 ```
 ├── firmware/
 │   ├── beam_pilot_main/        # v2.5 firmware: 4G router mode + ESP-NOW mode
+│   ├── espnow_building_link/   # building-to-building set: beacon (tx) + aligning unit (rx)
 │   └── v1_espnow_prototype/    # first ESP-NOW-only prototype (aligner + beacon)
 ├── hardware/
 │   ├── pcb_single_layer/       # final KiCad project, DRC report, Gerber + drill
 │   ├── pcb_double_layer_v1/    # first two-layer KiCad project
 │   └── Beam_Pilot_PCB_Shopping_List.docx
+├── mechanical/
+│   └── pan_mount_v3/           # OpenSCAD source, STLs, drill template, BOM + assembly
 └── docs/
     ├── BeamPilot_User_Manual.pdf
     ├── BeamPilot_Final_Evaluation.pptx
@@ -97,6 +106,8 @@ BeamPilot was demonstrated at the EE356 final evaluation in November 2026, align
 3. Power on with the antenna pointing at 0°. Join the **BeamPilot** Wi-Fi (factory default password `12345678`, change it in Settings) and open `http://192.168.4.1/settings`.
 4. Enter your router's Wi-Fi name, Wi-Fi password and web login. The firmware ships with no router credentials; they are stored only on the device.
 5. Press Re-align, or wait for the automatic search.
+
+**Building-to-building (ESP-NOW):** flash `beampilot_tx` to the fixed ESP32 and `beampilot_rx` to the aligning unit, power the transmitter first, then set the allowed range in Settings. See `firmware/espnow_building_link/README.txt`.
 
 The full user manual is in [`docs/BeamPilot_User_Manual.pdf`](docs/BeamPilot_User_Manual.pdf).
 

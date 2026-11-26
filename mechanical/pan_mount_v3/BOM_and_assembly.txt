@@ -1,0 +1,70 @@
+G14 ANTENNA ALIGNER - PAN MECHANISM v3 (metal base + 3/4" PVC socket)
+======================================================================
+
+MEASURE FIRST (two numbers the files assume)
+--------------------------------------------
+ BASE_H  = height from the bottom of the metal disc to the top rim of the PVC socket  (drawn as 50 mm)
+ DISC_T  = thickness of the metal disc where the bolts go through                    (drawn as 12 mm)
+ -> M8 rod length  = BASE_H + 137 mm   (187 mm for a 50 mm base)
+ -> M4 bolt length = DISC_T + 17 mm, rounded up to the next 5 mm  (M4 x 30 for a 12 mm disc)
+ Nothing printed changes with these numbers.
+
+BUY
+---
+ Qty  Item                                   Notes
+  2   608 bearing (608-2RS or 608ZZ)         22 OD x 8 ID x 7 mm. 2RS (rubber seals) is better outdoors. Buy 1 spare.
+  1   M8 threaded rod                        Cut to BASE_H + 137 mm. Pick a straight one.
+  3   M8 nuts                                Nyloc (nylon lock) if available. 1 over the top bearing, 2 on the hub.
+  1   Flexible shaft coupler 5 mm x 8 mm     The common 3D-printer one (about 19 mm dia x 25 mm long).
+  4   M4 bolts (see length above)            Through metal base + lid + bracket ring.
+  4   M4 nuts
+  8   M4 flat washers                        One under each head and each nut.
+  4   M3 x 10 screws + 4 M3 washers          Motor to bracket. If they bottom out in the motor, use M3 x 8.
+  1   M5 x 40 bolt + 1 M5 nut                Pins the mast pipe in the hub socket.
+  1   Mast pipe, 25 mm outside diameter      ~150-300 mm long. Check your Yagi's U-bolt fits it.
+  -   PTFE thread tape                       For the PVC fitting thread into the metal base.
+  -   Epoxy (e.g. Araldite)                  Optional: fixes the holder plug in the PVC socket (PVC cement won't stick to PETG).
+ ~110 g PETG filament                        All printed parts (old design was ~170 g).
+  -   Optional: micro limit switch           Home / end-stop, triggered by the tab on the hub.
+
+Already have: NEMA17, HR4988 driver, metal base, 3/4" PVC female fitting.
+Tools: hacksaw, drill + 4.5 mm and 5 mm bits (metal-cutting bits for the base), a 12+ mm bit or step drill for
+the lid centre hole, small hex key for the coupler grub screws.
+
+PRINT (PETG, 4 walls, 40% infill, 0.2 mm layers)
+------
+ 7_fit_test.stl             PRINT THIS FIRST (~5 g). Its bottom ring must push snugly into the PVC socket and a
+                            608 must press into its top. Adjust PLUG_D / BRG_D in the .scad if not, then print the rest.
+ 1_bearing_holder.stl       already upside down (top end on the bed) - no supports needed
+ 2_motor_bracket.stl        ring side down, supports ON
+ 3_antenna_hub.stl          disc down
+ 4_race_spacer.stl
+ 5_inner_race_sleeve.stl    66 mm tube between the bearings
+ 6_drill_template.stl       OR print drill_template_A4_print_100pct.pdf on paper at 100% (free) - check the 100 mm line
+
+ASSEMBLE
+--------
+ 1. Tape the template to the underside of the metal base, centre cross on the through-hole. Drill 4 x 4.5 mm.
+    Do the same on the lid: 4 x 4.5 mm plus a centre hole of at least 12 mm for the rod.
+ 2. Screw the PVC fitting into the metal base with thread tape.
+ 3. Holder: drop the bottom 608 in from the top and push it down onto the ledge (use the sleeve to push).
+    Drop in the sleeve. Press the top 608 in until it just touches the sleeve - don't hammer it.
+ 4. Screw the NEMA17 under the bracket (M3 x 10 + washers, from inside). Fit the coupler on the motor shaft.
+ 5. Put the bracket under the lid and the metal base on top; bolt all three together with the 4 M4 bolts.
+ 6. Push the holder plug into the PVC socket (epoxy optional).
+ 7. Feed the M8 rod down from the top through both bearings, the base and the lid into the coupler
+    (about BASE_H + 11.5 mm of rod sticks out below the plug). Tighten the coupler grub screws through
+    the bracket's side openings.
+ 8. Race spacer + M8 nut on top of the top bearing. Snug only: the rod must turn freely.
+ 9. Hub: put an M8 nut in its hex pocket, screw the hub down to ~1.5 mm above the top nut, lock with a nut on top.
+10. Mast pipe into the hub socket, drill 5 mm through socket + pipe, fit the M5 pin bolt.
+11. Set the HR4988 current limit before running so the motor doesn't overheat the plastic bracket.
+
+HOW THE LOAD IS CARRIED
+-----------------------
+ Antenna weight -> hub -> rod -> top nut -> top bearing inner ring -> sleeve -> bottom bearing -> ledge in the
+ holder -> PVC socket -> metal base. Side loads from wind are taken by the two bearings (73 mm apart).
+ The motor only turns the rod; the coupler also stops the rod lifting.
+
+Key dims: holder = 80 mm tube + 15.5 mm plug (Ø24.9); lid underside -> motor face 50 mm; designed for a 3 mm lid;
+needs >= 100 mm inside depth below the lid.
