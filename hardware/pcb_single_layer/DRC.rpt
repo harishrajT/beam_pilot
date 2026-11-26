@@ -1,0 +1,42 @@
+** Drc report for antenna_aligner3.kicad_pcb **
+** Created on 2026-10-23T21:59:24+0530 **
+
+** Found 9 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(62.5000 mm, 36.0000 mm): Rectangle on Edge.Cuts
+    @(160.4000 mm, 55.8800 mm): PCB text 'GND' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.4000 mm, 60.8800 mm): PCB text 'SCL' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.4000 mm, 55.8800 mm): PCB text 'GND' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.4000 mm, 63.3800 mm): PCB text 'SDA' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.4000 mm, 58.3800 mm): PCB text 'VCC' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(160.4000 mm, 60.8800 mm): PCB text 'SCL' on F.Silkscreen
+    @(160.0500 mm, 59.6300 mm): Reference field of J10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(87.7600 mm, 43.3800 mm): Segment of A1 on F.Silkscreen
+    @(86.6000 mm, 62.3000 mm): PCB text 'VMOT' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(87.7600 mm, 61.2900 mm): Segment of A1 on F.Silkscreen
+    @(86.6000 mm, 62.3000 mm): PCB text 'VMOT' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.4300 mm, 43.3800 mm): Segment of A1 on F.Silkscreen
+    @(86.6000 mm, 62.3000 mm): PCB text 'VMOT' on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
